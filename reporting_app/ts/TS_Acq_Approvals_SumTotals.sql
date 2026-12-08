@@ -20,7 +20,7 @@ $$
 WITH
 invoice_report AS (
     SELECT
-        fti.po_line_id AS pol_id,
+        fti.po_line_id::uuid AS pol_id,
         fti.effective_fund_code AS invoice_fund_code,
         sum(fti.invoice_line_total) AS invoice_line_total
     FROM folio_derived.finance_transaction_invoices fti
@@ -40,7 +40,7 @@ SELECT
 FROM folio_derived.po_instance po
 LEFT JOIN folio_orders.po_line pol ON pol.id = po.po_line_id
 LEFT JOIN folio_derived.finance_transaction_purchase_order ftpo ON ftpo.po_line_id = po.po_line_id
-LEFT JOIN invoice_report ir ON ir.pol_id::uuid = po.po_line_id 
+LEFT JOIN invoice_report ir ON ir.pol_id = po.po_line_id 
 WHERE 
     --po.bill_to = 'JRL Acquisitions' AND 
     jsonb_extract_path_text(pol.jsonb, 'acquisitionMethod') = '796596c4-62b5-4b64-a2ce-524c747afaa2' -- UUID for Approval Plan
